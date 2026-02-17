@@ -133,6 +133,12 @@ check-udeps:
 hack partition="":
   #!/usr/bin/env bash
   set -euo pipefail
+  if [ "{{partition}}" != "" ]; then
+    echo "Running cargo hack with partition {{partition}}"
+  else
+    echo "Running cargo hack without partition"
+  fi
+
   cargo hack check --feature-powerset --depth 2 --no-dev-deps {{ if partition != "" { "--partition " + partition } else { "" } }}
 
 ######################### Documentation ################################

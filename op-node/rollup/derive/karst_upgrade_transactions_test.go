@@ -5,11 +5,12 @@ import (
 	"math/big"
 	"testing"
 
+	"github.com/ethereum-optimism/optimism/op-core/forks"
 	"github.com/stretchr/testify/require"
 )
 
-func TestKarstNetworkUpgradeTransactions(t *testing.T) {
-	txs, upgradeGas, err := KarstNetworkUpgradeTransactions()
+func TestKarstUpgradeTransactions(t *testing.T) {
+	txs, upgradeGas, err := UpgradeTransactionsFromNUTBundle(forks.Karst, karstNUTBundleJSON)
 	require.NoError(t, err)
 
 	// The placeholder bundle is empty, so no txs and zero gas.
@@ -18,8 +19,8 @@ func TestKarstNetworkUpgradeTransactions(t *testing.T) {
 	require.Equal(t, uint64(0), upgradeGas)
 }
 
-func TestKarstNetworkUpgradeTransactionsGasAccounting(t *testing.T) {
-	txs, upgradeGas, err := KarstNetworkUpgradeTransactions()
+func TestKarstUpgradeTransactionsGasAccounting(t *testing.T) {
+	txs, upgradeGas, err := UpgradeTransactionsFromNUTBundle(forks.Karst, karstNUTBundleJSON)
 	require.NoError(t, err)
 
 	// Verify that upgradeGas equals the sum of per-tx gas limits.
@@ -31,8 +32,8 @@ func TestKarstNetworkUpgradeTransactionsGasAccounting(t *testing.T) {
 	require.Equal(t, expectedGas, upgradeGas)
 }
 
-func TestKarstNetworkUpgradeTransactionsDepositProperties(t *testing.T) {
-	txs, _, err := KarstNetworkUpgradeTransactions()
+func TestKarstUpgradeTransactionsDepositProperties(t *testing.T) {
+	txs, _, err := UpgradeTransactionsFromNUTBundle(forks.Karst, karstNUTBundleJSON)
 	require.NoError(t, err)
 
 	for i, tx := range txs {

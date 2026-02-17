@@ -49,6 +49,7 @@ var testConfig = Config{
 	HoloceneTime:            u64ptr(70),
 	IsthmusTime:             u64ptr(80),
 	JovianTime:              u64ptr(90),
+	KarstTime:               u64ptr(95),
 	InteropTime:             u64ptr(100),
 	BatchInboxAddress:       common.HexToAddress("0xff00000000000000000000000000000000000010"),
 	DepositContractAddress:  common.HexToAddress("0xbEb5Fc579115071764c7423A4f12eDde41f106Ed"),

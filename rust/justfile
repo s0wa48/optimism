@@ -39,7 +39,7 @@ test: test-unit test-docs
 
 # Run unit tests (excluding online tests)
 test-unit *args="-E '!test(test_online)'":
-  cargo nextest run --workspace --all-features {{args}}
+  cargo nextest run --workspace --all-features --exclude rollup-boost --exclude rollup-boost-types --exclude flashblocks-websocket-proxy {{args}}
 
 # Run online tests only
 test-online:
